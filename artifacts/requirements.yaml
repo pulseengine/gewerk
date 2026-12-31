@@ -201,3 +201,28 @@ artifacts:
     fields: {priority: must, category: interface}
     links:
       - {type: constraint-satisfies, target: SC-6}
+
+  - id: REQ-019
+    type: requirement
+    title: A tool can be replaced without touching the parts
+    status: draft
+    description: >
+      Parts shall ask for a kind of step, not for a tool. The tool shall be
+      named in one explicit place. gewerk shall refuse a tool that doesn't
+      offer a setting or extension that a part asks for, and shall build all
+      affected parts again after a change of tool.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+      - {type: constraint-satisfies, target: SC-2}
+
+  - id: REQ-020
+    type: requirement
+    title: Extensions are declared
+    status: draft
+    description: >
+      Whatever a tool does beyond the contract of a step shall be declared by
+      the tool and asked for by the part. An undeclared setting is an error.
+    fields: {priority: must, category: interface}
+    links:
+      - {type: constraint-satisfies, target: SC-2}

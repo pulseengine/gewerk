@@ -1,23 +1,29 @@
 artifacts:
   - id: DD-001
     type: design-decision
-    title: Step descriptions travel with the tool, settings stay in the model
+    title: The model asks for a step, a tool offers it, gewerk joins them
     status: draft
     description: See docs/where-things-live.md.
     fields:
       decision: >
-        Each tool ships the description of its steps, and a varve layer carries
-        both in matching versions. The project's model holds only which steps a
-        part goes through and with which settings.
+        gewerk defines the contract of each kind of step. Each tool ships how it
+        fulfils a contract and declares its extensions; a varve layer carries
+        both in matching versions. The model asks for steps in the words of the
+        contract. One explicit place in the project names the tool.
       rationale: >
-        A description that lives apart from its tool goes stale, and a layer
-        that held a project's architecture would have to be cut again for every
-        change of that project.
+        A description that lives apart from its tool goes stale. A layer that
+        held a project's architecture would have to be cut again for every
+        change of that project. Parts that don't name a tool can stay unchanged
+        when the tool is replaced.
       alternatives: >
-        One repository with all step descriptions: one place to look, but it
-        lags behind the tools. Descriptions inside gewerk: simple at the start,
-        but every tool change then needs a gewerk release. Descriptions copied
-        into each project: works offline, but the copies drift apart.
+        The model names the tool: shorter, but replacing a tool then touches
+        every part. One repository with all step descriptions: one place to
+        look, but it lags behind the tools. Tool descriptions inside gewerk:
+        simple at the start, but every tool change then needs a gewerk release.
+        Descriptions copied into each project: works offline, but the copies
+        drift apart.
     links:
       - {type: satisfies, target: REQ-001}
       - {type: satisfies, target: REQ-010}
+      - {type: satisfies, target: REQ-019}
+      - {type: satisfies, target: REQ-020}
