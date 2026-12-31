@@ -28,3 +28,28 @@ artifacts:
     links:
       - type: prevents-sec-hazard
         target: SH-1
+
+  - id: SH-2
+    type: sec-hazard
+    title: One build plants a result in another
+    status: draft
+    description: >
+      A stored result written by one session, machine or pull request is used
+      by another build that trusts it more than its writer.
+    fields:
+      cia-impact: [integrity]
+      severity: critical
+    links:
+      - type: leads-to-sec-loss
+        target: SL-1
+
+  - id: SSC-2
+    type: sec-constraint
+    title: Trust never rises through the store
+    status: draft
+    description: >
+      A result shall be reused only where its writer is trusted at least as
+      much as the build that uses it. Releases take nothing from the store.
+    links:
+      - type: prevents-sec-hazard
+        target: SH-2

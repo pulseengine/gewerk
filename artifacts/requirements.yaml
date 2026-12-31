@@ -140,3 +140,64 @@ artifacts:
     fields: {priority: should, category: functional}
     links:
       - {type: constraint-satisfies, target: SC-7}
+
+  - id: REQ-014
+    type: requirement
+    title: Measure every build
+    status: draft
+    description: >
+      Each run shall record time per step, peak memory, bytes read and written,
+      store hits and misses with the reason for each miss, and disk space used.
+      docs/measures.md names the measures and their limits.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-7}
+
+  - id: REQ-015
+    type: requirement
+    title: The store has a size limit
+    status: draft
+    description: >
+      The store shall keep to a configured size, remove the results unused for
+      longest first, and never remove one that a running build or a record that
+      must be kept still needs.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+
+  - id: REQ-016
+    type: requirement
+    title: The store changes speed, never the result
+    status: draft
+    description: >
+      A build with the store and one without it shall give the same bytes. A
+      sample is built both ways regularly, and one difference switches reuse
+      off until the cause is known.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+      - {type: satisfies, target: SSC-2}
+
+  - id: REQ-017
+    type: requirement
+    title: Releases are built fresh
+    status: draft
+    description: >
+      A release shall be built from source on a hosted build platform without
+      results from the store. The step code shall have no access to the signing
+      key.
+    fields: {priority: must, category: constraint}
+    links:
+      - {type: satisfies, target: SSC-2}
+
+  - id: REQ-018
+    type: requirement
+    title: Provenance in the SLSA form
+    status: draft
+    description: >
+      For each released file the tool shall hand over what SLSA build provenance
+      needs. It shall state the build level that was reached and why, and shall
+      claim no level for a local build above L1.
+    fields: {priority: must, category: interface}
+    links:
+      - {type: constraint-satisfies, target: SC-6}
