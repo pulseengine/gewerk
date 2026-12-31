@@ -68,7 +68,7 @@ artifacts:
     description: >
       A build step changes the working tree, another part's files or the store.
     fields:
-      severity: high
+      severity: critical
     links:
       - type: leads-to-loss
         target: L-2
@@ -119,7 +119,7 @@ artifacts:
       The plan grows into a programming language, or a project needs gewerk even
       for its everyday build, so a fault in gewerk stops everybody.
     fields:
-      severity: high
+      severity: critical
     links:
       - type: leads-to-loss
         target: L-2
@@ -132,3 +132,47 @@ artifacts:
     links:
       - type: prevents
         target: H-5
+
+  - id: H-6
+    type: hazard
+    title: The wrong thing is built correctly
+    status: draft
+    description: >
+      A part is built, tested and signed although no requirement asks for it,
+      or a requirement has no part that fulfils it, and nobody notices.
+    fields:
+      severity: critical
+    links:
+      - type: leads-to-loss
+        target: L-1
+
+  - id: H-7
+    type: hazard
+    title: A check that was needed is left out
+    status: draft
+    description: >
+      The choice of what has to run again is too fine for what is known about
+      the change, so a test or proof that would have failed doesn't run.
+    fields:
+      severity: critical
+    links:
+      - type: leads-to-loss
+        target: L-1
+
+  - id: SC-6
+    type: system-constraint
+    title: Every part has a reason and a record
+    status: draft
+    description: Each built part shall lead back to a requirement and forward to a record of how it was made.
+    links:
+      - type: prevents
+        target: H-6
+
+  - id: SC-7
+    type: system-constraint
+    title: Unknown means run it
+    status: draft
+    description: A check shall be left out only when a recorded reason shows that the change can't reach it.
+    links:
+      - type: prevents
+        target: H-7

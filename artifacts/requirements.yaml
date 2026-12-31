@@ -102,3 +102,41 @@ artifacts:
     fields: {priority: must, category: constraint}
     links:
       - {type: constraint-satisfies, target: SC-5}
+
+  - id: REQ-011
+    type: requirement
+    title: Trace a file back to its reason
+    status: draft
+    description: >
+      Given only a built file, the tool shall name the part, the requirement
+      that asks for it, the source and tools it came from, each step's state,
+      and what isn't known. A part without a requirement, or a requirement
+      without a part, shall be red.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-6}
+
+  - id: REQ-012
+    type: requirement
+    title: Every decision can be explained later
+    status: draft
+    description: >
+      The tool shall record why each step ran or didn't run, with the inputs it
+      compared, so that somebody else can repeat the decision from the record.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-6}
+      - {type: constraint-satisfies, target: SC-7}
+
+  - id: REQ-013
+    type: requirement
+    title: Choose checks more finely than by file
+    status: draft
+    description: >
+      Where the calls between functions are known, the tool may leave out tests
+      and proofs that a change can't reach. One unknown call widens the choice
+      to the whole part. Before a merge and a release everything runs. One
+      planted fault that gets through makes the choice one level coarser.
+    fields: {priority: should, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-7}
