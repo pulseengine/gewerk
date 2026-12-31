@@ -24,6 +24,8 @@ gewerk builds a product from its architecture model, and compares what was plann
 | Sign | sigil |
 | Requirements and evidence | rivet |
 
+How fast, how big and how trustworthy it has to be is in [docs/measures.md](docs/measures.md).
+
 ## Try the model
 
 ```sh
