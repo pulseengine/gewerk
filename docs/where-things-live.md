@@ -12,6 +12,8 @@
 | Which parts exist, what they're made from, what is fused | the project's model | `control` and `safety` become one Wasm file |
 | Board and chip descriptions used by several projects | varve layer | memory areas of a chip |
 | Source and its dependencies | the project, cargo | `Cargo.lock` |
+| Source of outside packages | varve layer, as signed copies | `serde` in one version |
+| Built outside packages | cold part of the store, read-only | `serde` for one compiler and one chip |
 | Requirements, tests, proofs | the project, rivet | REQ-011 |
 | Results kept for speed | gewerk's store, on this machine | the Wasm of an unchanged part |
 | Record of a build | next to the result, signed for releases | which source, which tools, state of each step |

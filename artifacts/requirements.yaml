@@ -252,3 +252,29 @@ artifacts:
     fields: {priority: must, category: functional}
     links:
       - {type: constraint-satisfies, target: SC-8}
+
+  - id: REQ-023
+    type: requirement
+    title: Outside packages are built once and kept cold
+    status: draft
+    description: >
+      Outside packages shall be built as a step of their own and kept in a
+      separate, read-only part of the store. They are built again only when an
+      outside package, its features, the compiler, the target or the build
+      settings change. A change to our own code shall never build them again.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+      - {type: satisfies, target: SSC-2}
+
+  - id: REQ-024
+    type: requirement
+    title: Every outside package has a reason
+    status: draft
+    description: >
+      gewerk shall list for each program the outside packages it needs, who
+      brings each one in, which exist in several versions, and which are named
+      but not used. A new outside package shall be shown before it is built.
+    fields: {priority: should, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-6}

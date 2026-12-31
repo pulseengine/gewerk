@@ -15,6 +15,19 @@
 
 The hit rate is recorded, but it isn't a goal. A high rate is easy to reach by reusing too much.
 
+## Outside packages: where we start
+
+Counted on 1 January 2027 in eleven of our repositories, for one platform and default features. Packages used by several projects are counted each time, unless it says otherwise.
+
+| | Number |
+|---|---|
+| Outside packages in the lock files | 2,946 |
+| Needed to build the programs | 1,518 |
+| Of these, different packages and versions | 879 |
+| Different names among them | 530 |
+
+In sixteen repositories, 286 of 3,545 commits since 1 October changed an outside package. That is 8 %. In the other 92 % nothing from outside has to be built again, as long as compiler, target and settings stay the same.
+
 ## Trust
 
 | Measure | Goal |
