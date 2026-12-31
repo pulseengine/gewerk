@@ -1,0 +1,30 @@
+# STPA-Sec seed (draft).
+artifacts:
+  - id: SL-1
+    type: sec-loss
+    title: A foreign part gets into a product
+    status: draft
+    fields:
+      cia-impact: [integrity]
+      stakeholders: [product-users, maintainers]
+
+  - id: SH-1
+    type: sec-hazard
+    title: A changed file in the store is taken as genuine
+    status: draft
+    description: The content of a stored result no longer matches the name or record it is stored under.
+    fields:
+      cia-impact: [integrity]
+      severity: critical
+    links:
+      - type: leads-to-sec-loss
+        target: SL-1
+
+  - id: SSC-1
+    type: sec-constraint
+    title: Stored results are checked before every use
+    status: draft
+    description: The content of a stored file shall be hashed and compared before it is used, every time.
+    links:
+      - type: prevents-sec-hazard
+        target: SH-1

@@ -1,0 +1,7 @@
+-- What a part is made from and what happens to it. No commands in here.
+property set PE_Build is
+  Step_Kind : type enumeration (fuse, optimize, transcode, prove, cover, seal);
+  Built_From : aadlstring applies to (process, thread, system);
+  Fused_Into : aadlstring applies to (process, thread, system);
+  Steps : list of PE_Build::Step_Kind applies to (process, thread, system);
+end PE_Build;

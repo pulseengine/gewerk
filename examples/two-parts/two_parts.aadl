@@ -1,0 +1,43 @@
+package Two_Parts
+public
+  with PE_Build;
+  processor M7
+  end M7;
+  process Control
+    features
+      cmd : out data port;
+    properties
+      PE_Build::Built_From => "crates/control";
+  end Control;
+  process Safety
+    features
+      cmd : in data port;
+    properties
+      PE_Build::Built_From => "crates/safety";
+  end Safety;
+  system Product
+  end Product;
+  system implementation Product.together
+    subcomponents
+      control : process Control;
+      safety : process Safety;
+      cpu : processor M7;
+    connections
+      c1 : port control.cmd -> safety.cmd;
+    properties
+      Actual_Processor_Binding => (reference (cpu)) applies to control, safety;
+      PE_Build::Fused_Into => "product.wasm" applies to control, safety;
+      PE_Build::Steps => (fuse, optimize, transcode, prove) applies to control, safety;
+  end Product.together;
+  system implementation Product.apart
+    subcomponents
+      control : process Control;
+      safety : process Safety;
+      cpu : processor M7;
+    connections
+      c1 : port control.cmd -> safety.cmd;
+    properties
+      Actual_Processor_Binding => (reference (cpu)) applies to control, safety;
+      PE_Build::Steps => (optimize, transcode, prove) applies to control, safety;
+  end Product.apart;
+end Two_Parts;

@@ -1,0 +1,12 @@
+project:
+  name: gewerk
+  version: "0.0.1"
+  schemas:
+    - common
+    - dev
+    - stpa
+    - stpa-sec
+
+sources:
+  - path: artifacts
+    format: generic-yaml

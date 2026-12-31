@@ -1,0 +1,17 @@
+# This repository's toolchain pin. `varve install` lays it down and the shims on
+# PATH then run exactly these tools; `varve which <tool>` names the layer and its
+# digest. The realm comes from varve-realms.toml beside this file, so no
+# environment variable is needed and the realm's trust root is authoritative.
+# Change layers only by editing this file in a reviewed commit.
+manifest-version = 1
+
+[toolchain]
+realm   = "covalent"
+channel = "rolling"
+layer   = "2026.12.5"
+# From `varve list` after `varve install` (counter 6 of line 2026.12), on
+# 2026-12-18: wasmtime 51.0.2, which fixes RUSTSEC-2026-0691 and
+# RUSTSEC-2026-0693 (the previous pin, 2026.11.28, dispatched 51.0.0). The
+# realm's signed line-index names it, and `varve verify` checks the manifest
+# against the covalent trust root.
+digest  = "sha256:c132d2edadac835f12e8d718f854085b324e169a009e1dda3c003eb8a1a6c455"

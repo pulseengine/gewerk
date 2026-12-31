@@ -1,0 +1,134 @@
+# STPA seed (draft). The control structure, unsafe control actions and loss
+# scenarios still have to be worked out.
+artifacts:
+  - id: L-1
+    type: loss
+    title: A product is used that isn't what its evidence describes
+    status: draft
+    description: >
+      Tests, proofs or signatures are taken as evidence for a part that was
+      built from other source, with other tools, or for another target.
+    fields:
+      stakeholders: [product-users, assessors, maintainers]
+
+  - id: L-2
+    type: loss
+    title: Work is lost or wasted
+    status: draft
+    description: >
+      Uncommitted work is damaged, or builds take so long that people and
+      agents go around the tool.
+    fields:
+      stakeholders: [maintainers]
+
+  - id: H-1
+    type: hazard
+    title: A stale part is reused
+    status: draft
+    description: >
+      A stored result is taken although something it was made from has changed:
+      a source file, a lock file, the compiler, a flag, the target or the
+      environment.
+    fields:
+      severity: critical
+    links:
+      - type: leads-to-loss
+        target: L-1
+
+  - id: H-2
+    type: hazard
+    title: Planned and built differ and nobody is told
+    status: draft
+    description: >
+      A part is missing, extra, fused differently, or calls something the model
+      doesn't contain, and the build still ends green.
+    fields:
+      severity: critical
+    links:
+      - type: leads-to-loss
+        target: L-1
+
+  - id: H-3
+    type: hazard
+    title: A step that checked nothing counts as passed
+    status: draft
+    description: >
+      A test, proof or comparison ran on no input, was skipped or couldn't
+      start, and is shown as a pass.
+    fields:
+      severity: critical
+    links:
+      - type: leads-to-loss
+        target: L-1
+
+  - id: H-4
+    type: hazard
+    title: A step writes outside its declared outputs
+    status: draft
+    description: >
+      A build step changes the working tree, another part's files or the store.
+    fields:
+      severity: high
+    links:
+      - type: leads-to-loss
+        target: L-2
+      - type: leads-to-loss
+        target: L-1
+
+  - id: SC-1
+    type: system-constraint
+    title: Reuse only with every known input equal
+    status: draft
+    description: If any input of a part is changed or unknown, the part shall be built again.
+    links:
+      - type: prevents
+        target: H-1
+
+  - id: SC-2
+    type: system-constraint
+    title: Every difference between plan and result is red
+    status: draft
+    description: The build shall fail when the recorded result doesn't match the model.
+    links:
+      - type: prevents
+        target: H-2
+
+  - id: SC-3
+    type: system-constraint
+    title: Nothing checked is never a pass
+    status: draft
+    description: Every step shall end in one named state, and "not checked" shall never be shown as a pass.
+    links:
+      - type: prevents
+        target: H-3
+
+  - id: SC-4
+    type: system-constraint
+    title: Steps touch only what they declare
+    status: draft
+    description: A step shall read and write only its declared files.
+    links:
+      - type: prevents
+        target: H-4
+
+  - id: H-5
+    type: hazard
+    title: A project can no longer be built or understood without gewerk
+    status: draft
+    description: >
+      The plan grows into a programming language, or a project needs gewerk even
+      for its everyday build, so a fault in gewerk stops everybody.
+    fields:
+      severity: high
+    links:
+      - type: leads-to-loss
+        target: L-2
+
+  - id: SC-5
+    type: system-constraint
+    title: gewerk can be taken away
+    status: draft
+    description: Each project shall stay buildable with its own tools, and a plan shall stay a plain description.
+    links:
+      - type: prevents
+        target: H-5

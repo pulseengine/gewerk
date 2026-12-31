@@ -1,0 +1,104 @@
+# Top-level requirements (draft).
+artifacts:
+  - id: REQ-001
+    type: requirement
+    title: The model is the build plan
+    status: draft
+    description: >
+      gewerk shall read which part is made from which source, with which steps
+      and into which output, from an AADL model through spar. It shall have no
+      second hand-written recipe. Files for other build tools are output.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-2}
+
+  - id: REQ-002
+    type: requirement
+    title: No build when nothing changed
+    status: draft
+    description: >
+      gewerk shall take the stored part, without calling cargo, when all inputs
+      are equal: the files cargo named, manifests, lock file, compiler, target,
+      flags, allowed environment and the kind of step. If one is unknown, it builds.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+
+  - id: REQ-003
+    type: requirement
+    title: cargo decides inside a part
+    status: draft
+    description: gewerk shall not copy or guess cargo's module or crate graph.
+    fields: {priority: must, category: constraint}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+
+  - id: REQ-004
+    type: requirement
+    title: Stop when the output is the same
+    status: draft
+    description: >
+      When a rebuilt Wasm file is byte for byte the stored one, later steps on
+      that file shall not run again. Tests and proofs that look at the source
+      still run when the source changed.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+
+  - id: REQ-005
+    type: requirement
+    title: Compare planned and built
+    status: draft
+    description: >
+      gewerk shall record what was built, from which files and with which tools,
+      and fail on every difference from the model.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-2}
+
+  - id: REQ-006
+    type: requirement
+    title: One named state per step
+    status: draft
+    description: >
+      Each step shall be shown as proven, checked again, signed only, not
+      checked or failed. There shall be no combined "all green".
+    fields: {priority: must, category: interface}
+    links:
+      - {type: constraint-satisfies, target: SC-3}
+
+  - id: REQ-007
+    type: requirement
+    title: Check the store before use
+    status: draft
+    description: gewerk shall hash a stored file and compare it before each use, and build again on a mismatch.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: satisfies, target: SSC-1}
+
+  - id: REQ-008
+    type: requirement
+    title: Steps are confined
+    status: draft
+    description: Each step shall run with access to its declared files only. Until that works, gewerk shall say so in its output.
+    fields: {priority: should, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-4}
+
+  - id: REQ-009
+    type: requirement
+    title: Every project builds without gewerk
+    status: draft
+    description: Removing gewerk's files from a project shall leave it buildable with its language's own tool.
+    fields: {priority: must, category: constraint}
+    links:
+      - {type: constraint-satisfies, target: SC-5}
+
+  - id: REQ-010
+    type: requirement
+    title: No language of its own
+    status: draft
+    description: Plans shall hold no conditions, loops, functions or command lines.
+    fields: {priority: must, category: constraint}
+    links:
+      - {type: constraint-satisfies, target: SC-5}
