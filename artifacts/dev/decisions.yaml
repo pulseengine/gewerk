@@ -2,7 +2,7 @@ artifacts:
   - id: DD-001
     type: design-decision
     title: The model asks for a step, a tool offers it, gewerk joins them
-    status: draft
+    status: accepted
     description: See docs/where-things-live.md.
     fields:
       decision: >
@@ -27,3 +27,5 @@ artifacts:
       - {type: satisfies, target: REQ-010}
       - {type: satisfies, target: REQ-019}
       - {type: satisfies, target: REQ-020}
+      - {type: satisfies, target: REQ-021}
+      - {type: satisfies, target: REQ-022}

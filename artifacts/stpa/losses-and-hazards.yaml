@@ -176,3 +176,28 @@ artifacts:
     links:
       - type: prevents
         target: H-7
+
+  - id: H-8
+    type: hazard
+    title: A tool behaves differently behind the same interface
+    status: draft
+    description: >
+      After an update or a replacement, inputs, outputs and settings still fit,
+      but the result behaves differently, and nobody who relies on the old
+      behaviour is told.
+    fields:
+      severity: critical
+    links:
+      - type: leads-to-loss
+        target: L-1
+
+  - id: SC-8
+    type: system-constraint
+    title: A change of behaviour is seen before it is used
+    status: draft
+    description: >
+      A new tool version shall be used only after its declared and its observed
+      behaviour have been compared with the version before.
+    links:
+      - type: prevents
+        target: H-8

@@ -1,6 +1,6 @@
 # Where things live
 
-**Proposal, not decided yet.** Each kind of thing has one home. Everything else is a copy that can be made again.
+**Decided on 1 January 2027, not built yet.** Each kind of thing has one home. Everything else is a copy that can be made again.
 
 | Thing | Home | Example |
 |---|---|---|
@@ -44,6 +44,23 @@ Say another compiler takes over from synth. The one line in step 3 changes, and 
 3. It shows the change in the record and in the comparison of planned and built.
 
 "Compatible" is something to show, not to declare: the tool has to pass the contract's tests, and those tests must have been seen failing with a faulty tool.
+
+## When behaviour changes
+
+| What changes | What happens |
+|---|---|
+| The interface: inputs, outputs or settings | The contract gets a new version. What doesn't fit is an error at once. |
+| The behaviour, with the same interface | The tool's **code of behaviour** says so, and gewerk shows which parts rely on it. |
+| The behaviour, and the tool doesn't say so | gewerk builds the same parts with the old and the new version and compares. An unannounced difference is red. |
+
+The code of behaviour is a list the tool ships. Each entry has a fixed id, one sentence that can be checked, and a test. Made-up examples for `transcode`:
+
+- `trap-on-division-by-zero`: a division by zero stops the program; it never returns a number.
+- `no-silent-skip`: a function that can't be translated ends the run with an error.
+
+A part names the entries it relies on. If one of them changes, somebody has to look at that part before the new version is used.
+
+The list has a limit: it only holds what somebody thought of. The comparison of old and new finds more, but only on the inputs it runs.
 
 ## What doesn't go into a layer
 

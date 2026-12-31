@@ -226,3 +226,29 @@ artifacts:
     fields: {priority: must, category: interface}
     links:
       - {type: constraint-satisfies, target: SC-2}
+
+  - id: REQ-021
+    type: requirement
+    title: Tools ship a code of behaviour
+    status: draft
+    description: >
+      Each tool shall ship a list of the behaviour others may rely on. Each
+      entry has a fixed id, one checkable sentence and the test that shows it.
+      A changed meaning gets a new id. An entry without a test is shown as
+      "stated, not shown".
+    fields: {priority: must, category: interface}
+    links:
+      - {type: constraint-satisfies, target: SC-8}
+
+  - id: REQ-022
+    type: requirement
+    title: Compare behaviour at every tool change
+    status: draft
+    description: >
+      At a change of tool or version, gewerk shall list the entries that were
+      added, changed or removed and the parts that rely on them, and shall
+      build and test the same parts with both versions. A difference that no
+      entry announces is red.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-8}
