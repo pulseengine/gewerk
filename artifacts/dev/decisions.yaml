@@ -29,3 +29,30 @@ artifacts:
       - {type: satisfies, target: REQ-020}
       - {type: satisfies, target: REQ-021}
       - {type: satisfies, target: REQ-022}
+
+  - id: DD-002
+    type: design-decision
+    title: Cargo.toml becomes output, cargo stays the builder for now
+    status: draft
+    description: Proposal of 1 January 2027, not decided.
+    fields:
+      decision: >
+        For parts in the model, gewerk writes one workspace Cargo.toml with all
+        parts, their dependencies and features. The file is committed, marked
+        as generated, and compared on every run. cargo builds from it.
+      rationale: >
+        The model then has the only say on parts, dependencies and variants,
+        while editors, audit tools and crates.io keep working. Outside crates
+        rely on cargo for build scripts and macros. In eight of our projects,
+        351 of 2,097 outside packages have a build script, against 3 of our own
+        102 (packages used by several projects counted each time).
+      alternatives: >
+        Keep Cargo.toml by hand: nothing new to build, but model and file can
+        disagree. Call rustc ourselves: full control and perhaps faster, but we
+        would have to rebuild cargo's rules for features, build scripts and
+        macros. To be looked at again for our own parts only, once the time
+        cargo itself takes has been measured.
+    links:
+      - {type: satisfies, target: REQ-001}
+      - {type: satisfies, target: REQ-003}
+      - {type: satisfies, target: REQ-009}
