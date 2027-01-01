@@ -35,3 +35,15 @@ The first product is gewerk itself.
 5. Only then a project other than gewerk.
 
 Stop and ask if the study shows that an existing tool covers what we keep.
+
+## 4. The first trial on another project
+
+One program goes through the whole chain three times: spar, gewerk, rivet, scry, witness, and the proofs it has.
+
+| Run | What is changed | What has to happen |
+|---|---|---|
+| A | nothing | green |
+| B | the code of one requirement is left out by configuration; its source and its links stay in place | the chain names exactly this requirement, from the built file |
+| C | that code is present but wrong | the requirement's test fails |
+
+Any other result means the idea has failed in its present form. "Unclear" in run B counts as failed. Red for another reason counts as failed too: a chain that is always red would pass a weaker test.
