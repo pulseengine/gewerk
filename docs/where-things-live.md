@@ -74,3 +74,21 @@ The list has a limit: it only holds what somebody thought of. The comparison of 
 - varve holds files of several kinds today, for example WIT packages. A kind for step descriptions doesn't exist yet.
 - Form of the contract: WIT for inputs and outputs, an AADL property set for the settings, plus tests for the behaviour. To be tried with `transcode` first, with synth and a second compiler: a contract with only one tool behind it is a guess.
 - How one project uses another project's released part.
+
+## gewerk from components (proposal, not decided)
+
+gewerk itself is a small native core. It reads the plan, keeps the store and starts the steps. Everything else is a part behind a contract, and we choose per part how it is delivered:
+
+| Way | Good for |
+|---|---|
+| Wasm component, run by kiln | Parts that read something, work it out and write a result. They see only what the step hands them. |
+| The same component, turned into native code by synth | The same parts, where speed matters |
+| Native program inside zwinger | Parts that start other programs, such as cargo |
+
+A component can't start a program or open a file that it wasn't given. So the isolation we need for SC-1 comes with it, instead of being added later.
+
+These stay native: the core of gewerk, zwinger, kiln as the runtime, cargo and rustc, and varve for the very first layer.
+
+On 1 January 2027 the latest releases of kapsel (two parts of it), meld, loom, ordeal, plant, sieve, jig, sigil, scry and witness (its reporter) contain a Wasm build. rivet, synth and varve publish none, and spar publishes one for the browser only. Most of them are whole command line programs, not components with a typed interface. kiln runs them after `meld fuse`. Which of them really run there has to be tried one by one.
+
+Start with the native programs, because they exist. A part moves to Wasm when both give the same result.

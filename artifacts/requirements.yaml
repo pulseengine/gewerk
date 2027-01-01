@@ -291,3 +291,17 @@ artifacts:
     links:
       - {type: constraint-satisfies, target: SC-5}
       - {type: constraint-satisfies, target: SC-2}
+
+  - id: REQ-026
+    type: requirement
+    title: A part can be delivered natively or as a Wasm component
+    status: draft
+    description: >
+      gewerk shall use a part through its contract only, so that the same step
+      can run as a native program, as a Wasm component in kiln, or as native
+      code made from that component. The plan names which one is used, and both
+      forms can be compared.
+    fields: {priority: should, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+      - {type: constraint-satisfies, target: SC-5}
