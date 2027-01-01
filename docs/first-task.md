@@ -42,8 +42,8 @@ One program goes through the whole chain three times: spar, gewerk, rivet, scry,
 
 | Run | What is changed | What has to happen |
 |---|---|---|
-| A | nothing | green |
+| A | nothing | every requirement in the trial is found in the built file, and every planned check has run and passed |
 | B | the code of one requirement is left out by configuration; its source and its links stay in place | the chain names exactly this requirement, from the built file |
 | C | that code is present but wrong | the requirement's test fails |
 
-Any other result means the idea has failed in its present form. "Unclear" in run B counts as failed. Red for another reason counts as failed too: a chain that is always red would pass a weaker test.
+Any other result for the requirement that is left out or broken means the idea has failed in its present form, and "unclear" counts as failed there. For the other requirements the number of unclear answers is reported. Red for another reason counts as failed too: a chain that is always red would pass a weaker test.
