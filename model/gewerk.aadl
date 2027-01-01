@@ -1,0 +1,21 @@
+-- gewerk as its own first product: one part, one step, one machine.
+package Gewerk
+public
+  with PE_Build;
+  processor Host
+  end Host;
+  process Tool
+    properties
+      PE_Build::Built_From => "crates/gewerk";
+  end Tool;
+  system Product
+  end Product;
+  system implementation Product.host
+    subcomponents
+      tool : process Tool;
+      machine : processor Host;
+    properties
+      Actual_Processor_Binding => (reference (machine)) applies to tool;
+      PE_Build::Steps => (compile) applies to tool;
+  end Product.host;
+end Gewerk;
