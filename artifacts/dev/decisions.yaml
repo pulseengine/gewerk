@@ -80,3 +80,25 @@ artifacts:
     links:
       - {type: satisfies, target: REQ-003}
       - {type: satisfies, target: REQ-019}
+
+  - id: DD-004
+    type: design-decision
+    title: Running the checks starts inside gewerk, as a part that can be taken out
+    status: draft
+    description: Proposal of 1 January 2027, not decided.
+    fields:
+      decision: >
+        rivet says what has to be checked and keeps the result. Running the
+        checks is a part of its own behind the contract of the step examine.
+        It starts in this repository, because gewerk knows which file it has
+        just built. It uses nothing from gewerk except that contract.
+      rationale: >
+        A result only counts for the file that was checked, so the one who runs
+        the check has to know the file. The cut is there from the start, so the
+        part can move to a repository of its own without a rewrite.
+      alternatives: >
+        Put it into rivet: then rivet starts programs, and a tool that only
+        reads today gets far more rights. Make a separate tool at once: one
+        more repository before there is a second user.
+    links:
+      - {type: satisfies, target: REQ-019}
