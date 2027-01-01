@@ -56,3 +56,27 @@ artifacts:
       - {type: satisfies, target: REQ-001}
       - {type: satisfies, target: REQ-003}
       - {type: satisfies, target: REQ-009}
+
+  - id: DD-003
+    type: design-decision
+    title: cargo is the first tool for compile, and another one can take its place
+    status: accepted
+    description: Decided on 1 January 2027. The second tool comes later, not now.
+    fields:
+      decision: >
+        The step compile has a contract: source, lock file, target and profile
+        go in, named files and a record come out. cargo is the first tool that
+        offers it. A builder of our own may be put beside it later. The model
+        and the parts don't change when the tool is swapped, only the one line
+        that names it.
+      rationale: >
+        cargo works today, and a swap is the only fair way to find out if
+        something else is better. Both tools run on the same parts, and we
+        compare the files byte for byte, the tests, the time and the memory.
+      alternatives: >
+        Write our own builder first: nothing to compare it with, and no
+        measurement says that we need it. Call cargo directly from everywhere:
+        quick, but swapping it later means changing every place.
+    links:
+      - {type: satisfies, target: REQ-003}
+      - {type: satisfies, target: REQ-019}
