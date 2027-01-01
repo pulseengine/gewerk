@@ -1,0 +1,37 @@
+# First task: find out what we need, then build ourselves
+
+## 1. Look before building
+
+Everything proposed so far is open to challenge, this page included. Read the builds, tests, scripts and CI workflows of our projects and answer:
+
+1. Which steps do we run, how often, and what does each one protect against? "Nobody knows" is an answer.
+2. Which steps are the same thing written several times?
+3. Which can go, and what would we lose?
+4. What does a step need that a plain plan can't say? Each case is listed with its source.
+5. Which of REQ-001 to REQ-025 does no real step need? Those are candidates for deletion.
+
+The result is the **smallest** set of step kinds that covers what we keep. A step kind needs at least two real users, or it waits.
+
+## 2. gewerk builds gewerk
+
+The first product is gewerk itself.
+
+| Stage | Built by | From |
+|---|---|---|
+| 0 | cargo alone | the source |
+| 1 | stage 0 | the model in `model/` and the source |
+| 2 | stage 1 | the same model and source |
+
+- Stage 1 and stage 2 must be the same, byte for byte. If not, the difference is explained or it is red.
+- `cargo build` without gewerk always stays possible (REQ-009), and its tests run against stage 1 too.
+- Two equal stages show that the build is stable. They don't show that it is right: a fault that copies itself looks the same. That's why stage 0 comes from cargo alone, and planted faults have to be found.
+
+## 3. In which order
+
+1. The study, with numbers.
+2. A model of gewerk itself: one program, its source, the step "compile".
+3. `gewerk plan`, which reads this model.
+4. `gewerk build` for this one program, then stages 1 and 2.
+5. Only then a project other than gewerk.
+
+Stop and ask if the study shows that an existing tool covers what we keep.

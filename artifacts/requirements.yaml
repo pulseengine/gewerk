@@ -278,3 +278,16 @@ artifacts:
     fields: {priority: should, category: functional}
     links:
       - {type: constraint-satisfies, target: SC-6}
+
+  - id: REQ-025
+    type: requirement
+    title: gewerk builds itself
+    status: draft
+    description: >
+      gewerk shall be built by gewerk from its own model. Two stages in a row
+      shall be equal byte for byte, and a build with cargo alone shall stay
+      possible as the independent start.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-5}
+      - {type: constraint-satisfies, target: SC-2}
