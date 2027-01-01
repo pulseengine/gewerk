@@ -305,3 +305,19 @@ artifacts:
     links:
       - {type: constraint-satisfies, target: SC-1}
       - {type: constraint-satisfies, target: SC-5}
+
+  - id: REQ-027
+    type: requirement
+    title: Every requirement is shown as in the product, left out or unclear
+    status: draft
+    description: >
+      For each built product, gewerk shall compare the functions in the final
+      file with the requirements that the model assigns to it. Each requirement
+      is shown as in, left out or unclear, and each function without a
+      requirement is listed. A requirement that is left out needs a decision
+      with a reason. A merged function that can't be traced is unclear, never
+      in.
+    fields: {priority: should, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-5}
+      - {type: constraint-satisfies, target: SC-6}
