@@ -1,0 +1,104 @@
+artifacts:
+  - id: DD-001
+    type: design-decision
+    title: The model asks for a step, a tool offers it, gewerk joins them
+    status: accepted
+    description: See docs/where-things-live.md.
+    fields:
+      decision: >
+        gewerk defines the contract of each kind of step. Each tool ships how it
+        fulfils a contract and declares its extensions; a varve layer carries
+        both in matching versions. The model asks for steps in the words of the
+        contract. One explicit place in the project names the tool.
+      rationale: >
+        A description that lives apart from its tool goes stale. A layer that
+        held a project's architecture would have to be cut again for every
+        change of that project. Parts that don't name a tool can stay unchanged
+        when the tool is replaced.
+      alternatives: >
+        The model names the tool: shorter, but replacing a tool then touches
+        every part. One repository with all step descriptions: one place to
+        look, but it lags behind the tools. Tool descriptions inside gewerk:
+        simple at the start, but every tool change then needs a gewerk release.
+        Descriptions copied into each project: works offline, but the copies
+        drift apart.
+    links:
+      - {type: satisfies, target: REQ-001}
+      - {type: satisfies, target: REQ-010}
+      - {type: satisfies, target: REQ-019}
+      - {type: satisfies, target: REQ-020}
+      - {type: satisfies, target: REQ-021}
+      - {type: satisfies, target: REQ-022}
+
+  - id: DD-002
+    type: design-decision
+    title: Cargo.toml becomes output, cargo stays the builder for now
+    status: draft
+    description: Proposal of 1 January 2027, not decided.
+    fields:
+      decision: >
+        For parts in the model, gewerk writes one workspace Cargo.toml with all
+        parts, their dependencies and features. The file is committed, marked
+        as generated, and compared on every run. cargo builds from it.
+      rationale: >
+        The model then has the only say on parts, dependencies and variants,
+        while editors, audit tools and crates.io keep working. Outside crates
+        rely on cargo for build scripts and macros. In eight of our projects,
+        351 of 2,097 outside packages have a build script, against 3 of our own
+        102 (packages used by several projects counted each time).
+      alternatives: >
+        Keep Cargo.toml by hand: nothing new to build, but model and file can
+        disagree. Call rustc ourselves: full control and perhaps faster, but we
+        would have to rebuild cargo's rules for features, build scripts and
+        macros. To be looked at again for our own parts only, once the time
+        cargo itself takes has been measured.
+    links:
+      - {type: satisfies, target: REQ-001}
+      - {type: satisfies, target: REQ-003}
+      - {type: satisfies, target: REQ-009}
+
+  - id: DD-003
+    type: design-decision
+    title: cargo is the first tool for compile, and another one can take its place
+    status: accepted
+    description: Decided on 1 January 2027. The second tool comes later, not now.
+    fields:
+      decision: >
+        The step compile has a contract: source, lock file, target and profile
+        go in, named files and a record come out. cargo is the first tool that
+        offers it. A builder of our own may be put beside it later. The model
+        and the parts don't change when the tool is swapped, only the one line
+        that names it.
+      rationale: >
+        cargo works today, and a swap is the only fair way to find out if
+        something else is better. Both tools run on the same parts, and we
+        compare the files byte for byte, the tests, the time and the memory.
+      alternatives: >
+        Write our own builder first: nothing to compare it with, and no
+        measurement says that we need it. Call cargo directly from everywhere:
+        quick, but swapping it later means changing every place.
+    links:
+      - {type: satisfies, target: REQ-003}
+      - {type: satisfies, target: REQ-019}
+
+  - id: DD-004
+    type: design-decision
+    title: Running the checks starts inside gewerk, as a part that can be taken out
+    status: draft
+    description: Proposal of 1 January 2027, not decided.
+    fields:
+      decision: >
+        rivet says what has to be checked and keeps the result. Running the
+        checks is a part of its own behind the contract of the step examine.
+        It starts in this repository, because gewerk knows which file it has
+        just built. It uses nothing from gewerk except that contract.
+      rationale: >
+        A result only counts for the file that was checked, so the one who runs
+        the check has to know the file. The cut is there from the start, so the
+        part can move to a repository of its own without a rewrite.
+      alternatives: >
+        Put it into rivet: then rivet starts programs, and a tool that only
+        reads today gets far more rights. Make a separate tool at once: one
+        more repository before there is a second user.
+    links:
+      - {type: satisfies, target: REQ-019}

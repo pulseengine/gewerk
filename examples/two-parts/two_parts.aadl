@@ -27,7 +27,7 @@ public
     properties
       Actual_Processor_Binding => (reference (cpu)) applies to control, safety;
       PE_Build::Fused_Into => "product.wasm" applies to control, safety;
-      PE_Build::Steps => (fuse, optimize, transcode, prove) applies to control, safety;
+      PE_Build::Steps => (compile, fuse, optimize, transcode, prove) applies to control, safety;
   end Product.together;
   system implementation Product.apart
     subcomponents
@@ -38,6 +38,6 @@ public
       c1 : port control.cmd -> safety.cmd;
     properties
       Actual_Processor_Binding => (reference (cpu)) applies to control, safety;
-      PE_Build::Steps => (optimize, transcode, prove) applies to control, safety;
+      PE_Build::Steps => (compile, optimize, transcode, prove) applies to control, safety;
   end Product.apart;
 end Two_Parts;

@@ -140,3 +140,184 @@ artifacts:
     fields: {priority: should, category: functional}
     links:
       - {type: constraint-satisfies, target: SC-7}
+
+  - id: REQ-014
+    type: requirement
+    title: Measure every build
+    status: draft
+    description: >
+      Each run shall record time per step, peak memory, bytes read and written,
+      store hits and misses with the reason for each miss, and disk space used.
+      docs/measures.md names the measures and their limits.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-7}
+
+  - id: REQ-015
+    type: requirement
+    title: The store has a size limit
+    status: draft
+    description: >
+      The store shall keep to a configured size, remove the results unused for
+      longest first, and never remove one that a running build or a record that
+      must be kept still needs.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+
+  - id: REQ-016
+    type: requirement
+    title: The store changes speed, never the result
+    status: draft
+    description: >
+      A build with the store and one without it shall give the same bytes. A
+      sample is built both ways regularly, and one difference switches reuse
+      off until the cause is known.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+      - {type: satisfies, target: SSC-2}
+
+  - id: REQ-017
+    type: requirement
+    title: Releases are built fresh
+    status: draft
+    description: >
+      A release shall be built from source on a hosted build platform without
+      results from the store. The step code shall have no access to the signing
+      key.
+    fields: {priority: must, category: constraint}
+    links:
+      - {type: satisfies, target: SSC-2}
+
+  - id: REQ-018
+    type: requirement
+    title: Provenance in the SLSA form
+    status: draft
+    description: >
+      For each released file the tool shall hand over what SLSA build provenance
+      needs. It shall state the build level that was reached and why, and shall
+      claim no level for a local build above L1.
+    fields: {priority: must, category: interface}
+    links:
+      - {type: constraint-satisfies, target: SC-6}
+
+  - id: REQ-019
+    type: requirement
+    title: A tool can be replaced without touching the parts
+    status: draft
+    description: >
+      Parts shall ask for a kind of step, not for a tool. The tool shall be
+      named in one explicit place. gewerk shall refuse a tool that doesn't
+      offer a setting or extension that a part asks for, and shall build all
+      affected parts again after a change of tool.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+      - {type: constraint-satisfies, target: SC-2}
+
+  - id: REQ-020
+    type: requirement
+    title: Extensions are declared
+    status: draft
+    description: >
+      Whatever a tool does beyond the contract of a step shall be declared by
+      the tool and asked for by the part. An undeclared setting is an error.
+    fields: {priority: must, category: interface}
+    links:
+      - {type: constraint-satisfies, target: SC-2}
+
+  - id: REQ-021
+    type: requirement
+    title: Tools ship a code of behaviour
+    status: draft
+    description: >
+      Each tool shall ship a list of the behaviour others may rely on. Each
+      entry has a fixed id, one checkable sentence and the test that shows it.
+      A changed meaning gets a new id. An entry without a test is shown as
+      "stated, not shown".
+    fields: {priority: must, category: interface}
+    links:
+      - {type: constraint-satisfies, target: SC-8}
+
+  - id: REQ-022
+    type: requirement
+    title: Compare behaviour at every tool change
+    status: draft
+    description: >
+      At a change of tool or version, gewerk shall list the entries that were
+      added, changed or removed and the parts that rely on them, and shall
+      build and test the same parts with both versions. A difference that no
+      entry announces is red.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-8}
+
+  - id: REQ-023
+    type: requirement
+    title: Outside packages are built once and kept cold
+    status: draft
+    description: >
+      Outside packages shall be built as a step of their own and kept in a
+      separate, read-only part of the store. They are built again only when an
+      outside package, its features, the compiler, the target or the build
+      settings change. A change to our own code shall never build them again.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+      - {type: satisfies, target: SSC-2}
+
+  - id: REQ-024
+    type: requirement
+    title: Every outside package has a reason
+    status: draft
+    description: >
+      gewerk shall list for each program the outside packages it needs, who
+      brings each one in, which exist in several versions, and which are named
+      but not used. A new outside package shall be shown before it is built.
+    fields: {priority: should, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-6}
+
+  - id: REQ-025
+    type: requirement
+    title: gewerk builds itself
+    status: draft
+    description: >
+      gewerk shall be built by gewerk from its own model. Two stages in a row
+      shall be equal byte for byte, and a build with cargo alone shall stay
+      possible as the independent start.
+    fields: {priority: must, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-5}
+      - {type: constraint-satisfies, target: SC-2}
+
+  - id: REQ-026
+    type: requirement
+    title: A part can be delivered natively or as a Wasm component
+    status: draft
+    description: >
+      gewerk shall use a part through its contract only, so that the same step
+      can run as a native program, as a Wasm component in kiln, or as native
+      code made from that component. The plan names which one is used, and both
+      forms can be compared.
+    fields: {priority: should, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-1}
+      - {type: constraint-satisfies, target: SC-5}
+
+  - id: REQ-027
+    type: requirement
+    title: Every requirement is shown as in the product, left out or unclear
+    status: draft
+    description: >
+      For each built product, gewerk shall compare the functions in the final
+      file with the requirements that the model assigns to it. Each requirement
+      is shown as in, left out or unclear, and each function without a
+      requirement is listed. A requirement that is left out needs a decision
+      with a reason. A merged function that can't be traced is unclear, never
+      in.
+    fields: {priority: should, category: functional}
+    links:
+      - {type: constraint-satisfies, target: SC-5}
+      - {type: constraint-satisfies, target: SC-6}
