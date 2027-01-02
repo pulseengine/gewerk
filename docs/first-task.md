@@ -30,7 +30,7 @@ The first product is gewerk itself.
 
 1. The study, with numbers.
 2. A model of gewerk itself: one program, its source, the step "compile".
-3. `gewerk plan`, which reads this model.
+3. `gewerk plan`, which reads this model ([proposal](gewerk-plan.md)).
 4. `gewerk build` for this one program, then stages 1 and 2.
 5. Only then a project other than gewerk.
 
