@@ -2,8 +2,10 @@
 # The checks of this repository. Run from its root:
 #   scripts/check.sh requirements   rivet validate on artifacts/
 #   scripts/check.sh model          spar analyze on every system in the models
+#   scripts/check.sh parts          every part with steps has a requirement
 # An exit code alone isn't trusted: each check also counts what it looked at,
-# and nothing checked is red (SC-3). Needs jq. Runs on bash 3.2.
+# and nothing checked is red (SC-3). The example is a project of its own, with its
+# own requirements. Needs jq. Runs on bash 3.2.
 set -euo pipefail
 
 RIVET=${RIVET:-rivet}
@@ -14,9 +16,16 @@ need() { command -v "$1" >/dev/null 2>&1 || red "tool not found: $1"; }
 
 requirements() {
   need "$RIVET"
+  local dir
+  for dir in . examples/*/; do
+    (cd "$dir" && validate "$dir")
+  done
+}
+
+validate() {
   local written loaded out rc=0
   written=$(find artifacts -name '*.yaml' -exec cat {} + | grep -cE '^ *- id: ' || true)
-  [ "$written" -gt 0 ] || red "no artifacts written in artifacts/, nothing to check"
+  [ "$written" -gt 0 ] || red "no artifacts written in $1, nothing to check"
   out=$("$RIVET" validate --format json) || rc=$?
   jq -e 'has("errors") and has("warnings") and has("result")' >/dev/null <<<"$out" \
     || red "rivet validate gave no result (exit $rc)"
@@ -26,26 +35,31 @@ requirements() {
   [ "$rc" -eq 0 ] || red "rivet validate ended with exit $rc"
   loaded=$("$RIVET" list --format json | jq '.count')
   [ "$loaded" = "$written" ] || red "rivet loaded $loaded artifacts, but $written are written"
-  echo "GREEN: rivet validate: $loaded of $written artifacts, 0 errors, 0 warnings"
+  echo "GREEN: rivet validate in $1: $loaded of $written artifacts, 0 errors, 0 warnings"
 }
 
 systems=0
 parts=0
 
+# The systems in a group of files, as spar names them.
+roots() {
+  "$SPAR" items --format json "$@" | jq -r \
+    '.[] | .name as $p | .component_impls[] | select(.category == "system") | "\($p)::\(.name)"'
+}
+
 # One group of AADL files that belong together.
 group() {
-  local f roots written root out rc n
+  local f found written root out rc n
   for f in "$@"; do
     [ -s "$f" ] || red "missing or empty model file: $f"
   done
   "$SPAR" parse "$@" || red "spar parse: $*"
-  roots=$("$SPAR" items --format json "$@" | jq -r \
-    '.[] | .name as $p | .component_impls[] | select(.category == "system") | "\($p)::\(.name)"')
+  found=$(roots "$@")
   written=$(cat "$@" | grep -cE '^ *system implementation ' || true)
-  n=$(grep -c . <<<"$roots" || true)
+  n=$(grep -c . <<<"$found" || true)
   [ "$written" -gt 0 ] || red "no system implementation in: $*"
   [ "$n" = "$written" ] || red "spar found $n systems, but $written are written in: $*"
-  for root in $roots; do
+  for root in $found; do
     rc=0
     out=$("$SPAR" analyze --root "$root" --format json "$@") || rc=$?
     jq -e '(.diagnostics | type == "array") and (.instance | type == "object")' >/dev/null <<<"$out" \
@@ -80,9 +94,48 @@ model() {
   echo "GREEN: spar analyze: $found files, $systems systems, $parts parts, 0 errors"
 }
 
+# In rivet, an aadl-component with allocated-from links says which requirements
+# a part has. rivet validate finds an unknown requirement. It can't see a part
+# that is missing altogether, so the two lists are compared here.
+allocated() {
+  local dir=$1 root wanted="" entries id n
+  shift
+  for root in $(roots "$@"); do
+    wanted="$wanted $("$SPAR" instance --root "$root" --format json "$@" 2>/dev/null | jq -r '
+      .instance // . | recurse(.children[]?)
+      | select((.typed_properties["PE_Build::Steps"].items // []) != [])
+      | "AADL-\(.package)-\(.impl_name as $i | if $i then "\(.type_name).\($i)" else .type_name end)"')"
+  done
+  entries=$(cd "$dir" && "$RIVET" list --type aadl-component --format json | jq -r '
+    .artifacts[] | "\(.id) \([.links[] | select(.type == "allocated-from")] | length)"')
+  # shellcheck disable=SC2086 # one id per word
+  wanted=$(printf '%s\n' $wanted | sort -u)
+  [ -n "$wanted" ] || red "no part with steps in $dir, nothing to check"
+  for id in $wanted; do
+    n=$(awk -v id="$id" '$1 == id { print $2 }' <<<"$entries")
+    [ "${n:-0}" -gt 0 ] || red "$id has steps in the model, but no requirement in rivet"
+    echo "$id: $n requirements"
+  done
+  while read -r id n; do
+    grep -qxF -- "$id" <<<"$wanted" || red "$id is in rivet, but no part with steps in the model"
+  done <<<"$entries"
+}
+
+parts() {
+  need "$SPAR"
+  need "$RIVET"
+  local dir
+  allocated . model/*.aadl
+  for dir in examples/*/; do
+    allocated "$dir" model/pe_build.aadl "$dir"*.aadl
+  done
+  echo "GREEN: every part with steps has a requirement"
+}
+
 need jq
 case "${1:-}" in
   requirements) requirements ;;
   model) model ;;
-  *) red "usage: scripts/check.sh requirements|model" ;;
+  parts) parts ;;
+  *) red "usage: scripts/check.sh requirements|model|parts" ;;
 esac

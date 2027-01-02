@@ -6,6 +6,7 @@ project:
     - dev
     - stpa
     - stpa-sec
+    - aadl
 
 sources:
   - path: artifacts

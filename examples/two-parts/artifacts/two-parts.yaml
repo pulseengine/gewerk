@@ -1,0 +1,45 @@
+# Made-up requirements for the example. The tests named here aren't written.
+artifacts:
+  - id: EX-001
+    type: requirement
+    title: Control gives a command in every cycle
+    status: draft
+    fields: {priority: must, category: functional}
+
+  - id: EX-002
+    type: requirement
+    title: Safety lets no command through that is out of range
+    status: draft
+    fields: {priority: must, category: functional}
+
+  - id: EX-101
+    type: verification
+    title: One command per cycle
+    status: draft
+    fields: {method: automated-test}
+    links:
+      - {type: verifies, target: EX-001}
+
+  - id: EX-102
+    type: verification
+    title: A command out of range is stopped
+    status: draft
+    fields: {method: automated-test}
+    links:
+      - {type: verifies, target: EX-002}
+
+  - id: AADL-Two_Parts-Control
+    type: aadl-component
+    title: Control
+    status: draft
+    fields: {category: process, aadl-package: Two_Parts, classifier-kind: type, aadl-file: two_parts.aadl}
+    links:
+      - {type: allocated-from, target: EX-001}
+
+  - id: AADL-Two_Parts-Safety
+    type: aadl-component
+    title: Safety
+    status: draft
+    fields: {category: process, aadl-package: Two_Parts, classifier-kind: type, aadl-file: two_parts.aadl}
+    links:
+      - {type: allocated-from, target: EX-002}
