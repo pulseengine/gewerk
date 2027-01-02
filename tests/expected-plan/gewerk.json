@@ -1,0 +1,58 @@
+{
+  "form": 0,
+  "root": "Gewerk::Product.host",
+  "files": [
+    "artifacts/dev/decisions.yaml",
+    "artifacts/parts.yaml",
+    "artifacts/requirements.yaml",
+    "artifacts/stpa-sec/losses-and-hazards.yaml",
+    "artifacts/stpa/losses-and-hazards.yaml",
+    "model/gewerk.aadl",
+    "model/pe_build.aadl",
+    "rivet.yaml"
+  ],
+  "parts": [
+    {
+      "path": "Product.host/tool",
+      "classifier": "Gewerk::Tool",
+      "source": "crates/gewerk",
+      "steps": [
+        {"kind": "compile", "tool": null}
+      ],
+      "output": null,
+      "requirements": [
+        {"id": "REQ-001", "checks": []},
+        {"id": "REQ-002", "checks": []},
+        {"id": "REQ-003", "checks": []},
+        {"id": "REQ-004", "checks": []},
+        {"id": "REQ-005", "checks": []},
+        {"id": "REQ-006", "checks": []},
+        {"id": "REQ-007", "checks": []},
+        {"id": "REQ-008", "checks": []},
+        {"id": "REQ-009", "checks": []},
+        {"id": "REQ-010", "checks": []},
+        {"id": "REQ-011", "checks": []},
+        {"id": "REQ-012", "checks": []},
+        {"id": "REQ-013", "checks": []},
+        {"id": "REQ-014", "checks": []},
+        {"id": "REQ-015", "checks": []},
+        {"id": "REQ-016", "checks": []},
+        {"id": "REQ-017", "checks": []},
+        {"id": "REQ-018", "checks": []},
+        {"id": "REQ-019", "checks": []},
+        {"id": "REQ-020", "checks": []},
+        {"id": "REQ-022", "checks": []},
+        {"id": "REQ-023", "checks": []},
+        {"id": "REQ-024", "checks": []},
+        {"id": "REQ-025", "checks": []},
+        {"id": "REQ-026", "checks": []},
+        {"id": "REQ-027", "checks": []}
+      ]
+    }
+  ],
+  "red": [
+    {"reason": "no-tool", "what": "compile"},
+    {"reason": "requirement-without-part", "what": "REQ-021"},
+    {"reason": "source-missing", "what": "crates/gewerk"}
+  ]
+}

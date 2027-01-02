@@ -14,6 +14,7 @@
 | Source and its dependencies | the project, cargo | `Cargo.lock` |
 | Source of outside packages | varve layer, as signed copies | `serde` in one version |
 | Built outside packages | cold part of the store, read-only | `serde` for one compiler and one chip |
+| Which requirements a part has to fulfil | the project, rivet: `allocated-from` links of the part | `control` has EX-001 |
 | Requirements, tests, proofs | the project, rivet | REQ-011 |
 | Results kept for speed | gewerk's store, on this machine | the Wasm of an unchanged part |
 | Record of a build | next to the result, signed for releases | which source, which tools, state of each step |

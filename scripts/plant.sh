@@ -46,6 +46,7 @@ expect() {
 fresh
 "$BASH" "$root/scripts/check.sh" requirements | tail -n 1
 "$BASH" "$root/scripts/check.sh" model | tail -n 1
+"$BASH" "$root/scripts/check.sh" parts | tail -n 1
 
 fresh
 edit '/id: REQ-002/,/target:/s/target: SC-1/target: SC-999/' artifacts/requirements.yaml
@@ -82,6 +83,27 @@ fresh
 mkdir model/more
 cp model/gewerk.aadl model/more/
 expect model "but only 3 were checked" "a model file that no check reads"
+
+fresh
+edit 's/target: REQ-001}/target: REQ-999}/' artifacts/parts.yaml
+expect requirements "AADL-Gewerk-Tool: link 'allocated-from' targets 'REQ-999'" "a part names a requirement that doesn't exist"
+
+fresh
+edit '/id: AADL-Two_Parts-Safety/,/target: EX-002/d' examples/two-parts/artifacts/two-parts.yaml
+expect parts "AADL-Two_Parts-Safety has steps in the model, but no requirement" "a part with steps isn't in rivet"
+
+fresh
+edit '/allocated-from/d' artifacts/parts.yaml
+edit 's/^    links:$//' artifacts/parts.yaml
+expect parts "AADL-Gewerk-Tool has steps in the model, but no requirement" "a part with steps has no requirement"
+
+fresh
+edit 's/PE_Build::Steps.*to control, safety;/PE_Build::Steps => (compile) applies to control;/' examples/two-parts/two_parts.aadl
+expect parts "AADL-Two_Parts-Safety is in rivet, but no part" "rivet names a part that the model doesn't build"
+
+fresh
+edit '/PE_Build::Steps/d' model/gewerk.aadl
+expect parts "no part with steps" "no part has a step"
 
 fresh
 SPAR=$tmp/none expect model "tool not found" "spar is missing"

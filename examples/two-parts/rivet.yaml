@@ -1,0 +1,11 @@
+project:
+  name: two-parts
+  version: "0.0.1"
+  schemas:
+    - common
+    - dev
+    - aadl
+
+sources:
+  - path: artifacts
+    format: generic-yaml

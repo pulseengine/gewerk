@@ -12,14 +12,12 @@
    "PE_Build::Steps": {"kind": "list", "items": [{"kind": "enum", "value": "compile"}]}
    ```
 
-2. **The requirements and their tests, through rivet** (`rivet list --format json`, `rivet get REQ-027 --format json`).
+2. **The requirements of each part and their tests, through rivet.** A part is an `aadl-component` there, and its `allocated-from` links name its requirements. This is rivet's own way to link AADL, so the model needs no new property.
 3. **The one place that names the tool for each step** (DD-001). Its form is still open.
-
-**Missing today:** the model can't say which requirement a part fulfils, but REQ-011 and REQ-027 need that. Proposal: one more property in `PE_Build`, a list of requirement ids per part. spar passes such a list through; tried on a copy.
 
 ## Output
 
-One JSON file, and the same as text. For each part: source, steps in order, the tool for each step, the file it ends up in, its requirements, and the checks planned for each requirement. It also names the spar version and the hash of every file read (REQ-012). The same input gives the same bytes.
+One JSON file, and the same as text. For each part: source, steps in order, the tool for each step, the file it ends up in, its requirements, and the checks planned for each requirement. It also names the spar version and the hash of every file read (REQ-012). The same input gives the same bytes. Written out by hand for three systems: [expected plans](../tests/expected-plan/README.md).
 
 ## What makes it red
 
@@ -30,7 +28,7 @@ One JSON file, and the same as text. For each part: source, steps in order, the 
 - A part has no requirement, a requirement has no part, or an id isn't known to rivet (REQ-011).
 - A requirement in the trial has no planned check.
 
-gewerk's own model would be red today: `crates/gewerk` doesn't exist, and its part names no requirement.
+gewerk's own model would be red today: `crates/gewerk` doesn't exist, no tool is named for `compile`, and REQ-021 has no part.
 
 ## The three runs of the [first trial](first-task.md)
 

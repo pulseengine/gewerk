@@ -1,0 +1,45 @@
+# Which requirements each part of the model has to fulfil. This is rivet's own
+# way to link AADL: an aadl-component with allocated-from links. The id is the
+# one rivet gives the same component when it reads the model. "Allocated" says
+# what the part has to do, not that it does it. REQ-021 has no part here: it
+# binds the other tools.
+artifacts:
+  - id: AADL-Gewerk-Tool
+    type: aadl-component
+    title: The gewerk program
+    status: draft
+    description: >
+      The only part of gewerk so far, so every requirement on gewerk itself
+      lands here.
+    fields:
+      category: process
+      aadl-package: Gewerk
+      classifier-kind: type
+      aadl-file: model/gewerk.aadl
+    links:
+      - {type: allocated-from, target: REQ-001}
+      - {type: allocated-from, target: REQ-002}
+      - {type: allocated-from, target: REQ-003}
+      - {type: allocated-from, target: REQ-004}
+      - {type: allocated-from, target: REQ-005}
+      - {type: allocated-from, target: REQ-006}
+      - {type: allocated-from, target: REQ-007}
+      - {type: allocated-from, target: REQ-008}
+      - {type: allocated-from, target: REQ-009}
+      - {type: allocated-from, target: REQ-010}
+      - {type: allocated-from, target: REQ-011}
+      - {type: allocated-from, target: REQ-012}
+      - {type: allocated-from, target: REQ-013}
+      - {type: allocated-from, target: REQ-014}
+      - {type: allocated-from, target: REQ-015}
+      - {type: allocated-from, target: REQ-016}
+      - {type: allocated-from, target: REQ-017}
+      - {type: allocated-from, target: REQ-018}
+      - {type: allocated-from, target: REQ-019}
+      - {type: allocated-from, target: REQ-020}
+      - {type: allocated-from, target: REQ-022}
+      - {type: allocated-from, target: REQ-023}
+      - {type: allocated-from, target: REQ-024}
+      - {type: allocated-from, target: REQ-025}
+      - {type: allocated-from, target: REQ-026}
+      - {type: allocated-from, target: REQ-027}
