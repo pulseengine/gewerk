@@ -21,9 +21,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      # Newer than the layer in varve.toml (rivet 0.43.3, spar 0.49.0). Version
-      # and sha256 change together; the sums come from each release's signed
-      # SHA256SUMS.txt.
+      # The same versions as the layer in varve.toml: change both together. The
+      # sums come from each release's signed SHA256SUMS.txt.
       RIVET_VERSION: "0.44.1"
       RIVET_SHA256: 917bc604257c3b9d3b7abd57199e2f369b1e2a89364330d65e87c42056547cc6
       SPAR_VERSION: "0.51.0"
