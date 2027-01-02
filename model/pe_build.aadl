@@ -1,4 +1,5 @@
 -- What a part is made from and what happens to it. No commands in here.
+-- The step "examine" from DD-004 isn't in the list, because DD-004 is still open.
 property set PE_Build is
   Step_Kind : type enumeration (compile, fuse, optimize, transcode, prove, cover, seal);
   Built_From : aadlstring applies to (process, thread, system);

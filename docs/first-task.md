@@ -8,7 +8,7 @@ Everything proposed so far is open to challenge, this page included. Read the bu
 2. Which steps are the same thing written several times?
 3. Which can go, and what would we lose?
 4. What does a step need that a plain plan can't say? Each case is listed with its source.
-5. Which of REQ-001 to REQ-025 does no real step need? Those are candidates for deletion.
+5. Which of REQ-001 to REQ-027 does no real step need? Those are candidates for deletion.
 
 The result is the **smallest** set of step kinds that covers what we keep. A step kind needs at least two real users, or it waits.
 
