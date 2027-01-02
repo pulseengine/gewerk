@@ -1,0 +1,53 @@
+{
+  "form": 0,
+  "root": "Two_Parts::Product.together",
+  "files": [
+    "examples/two-parts/artifacts/two-parts.yaml",
+    "examples/two-parts/rivet.yaml",
+    "examples/two-parts/two_parts.aadl",
+    "model/pe_build.aadl"
+  ],
+  "parts": [
+    {
+      "path": "Product.together/control",
+      "classifier": "Two_Parts::Control",
+      "source": "crates/control",
+      "steps": [
+        {"kind": "compile", "tool": null},
+        {"kind": "fuse", "tool": null},
+        {"kind": "optimize", "tool": null},
+        {"kind": "transcode", "tool": null},
+        {"kind": "prove", "tool": null}
+      ],
+      "output": "product.wasm",
+      "requirements": [
+        {"id": "EX-001", "checks": ["EX-101"]}
+      ]
+    },
+    {
+      "path": "Product.together/safety",
+      "classifier": "Two_Parts::Safety",
+      "source": "crates/safety",
+      "steps": [
+        {"kind": "compile", "tool": null},
+        {"kind": "fuse", "tool": null},
+        {"kind": "optimize", "tool": null},
+        {"kind": "transcode", "tool": null},
+        {"kind": "prove", "tool": null}
+      ],
+      "output": "product.wasm",
+      "requirements": [
+        {"id": "EX-002", "checks": ["EX-102"]}
+      ]
+    }
+  ],
+  "red": [
+    {"reason": "no-tool", "what": "compile"},
+    {"reason": "no-tool", "what": "fuse"},
+    {"reason": "no-tool", "what": "optimize"},
+    {"reason": "no-tool", "what": "prove"},
+    {"reason": "no-tool", "what": "transcode"},
+    {"reason": "source-missing", "what": "crates/control"},
+    {"reason": "source-missing", "what": "crates/safety"}
+  ]
+}

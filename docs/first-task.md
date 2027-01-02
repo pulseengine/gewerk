@@ -34,6 +34,8 @@ The first product is gewerk itself.
 4. `gewerk build` for this one program, then stages 1 and 2.
 5. Only then a project other than gewerk.
 
+This is the order for code. The model, the proposal for `gewerk plan` and its [expected output](../tests/expected-plan/README.md) are already written, as drafts ahead of the study. The study can still change them.
+
 Stop and ask if the study shows that an existing tool covers what we keep.
 
 ## 4. The first trial on another project
