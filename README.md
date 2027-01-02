@@ -11,6 +11,10 @@ gewerk builds a product from its architecture model, and compares what was plann
 - gewerk decides one thing: does this part have to be built again? If all inputs are equal, it takes the stored file. If a rebuilt Wasm file is the same as before, the steps after it don't run.
 - Every step ends in one named state. "Not checked" is never shown as a pass.
 
+This way of working is called ProofOps, a word we take from [INSPECTA](https://loonwerks.com/projects/inspecta.html), a proof engineering project led by Collins Aerospace ([slides, 2025](https://sos-vo.org/system/files/2025-05/David_Hardin-hcss-25.pdf)).
+
+**Compared with Bazel:** Bazel builds what its BUILD files say. gewerk is meant to take the plan from the architecture model and then show, requirement by requirement, what is in the built file and what was left out.
+
 ## What it puts together
 
 | Task | Tool |
