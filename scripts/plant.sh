@@ -13,7 +13,7 @@ missed=0
 fresh() {
   rm -rf "${tmp:?}/copy"
   mkdir "$tmp/copy"
-  cp -R "$root/rivet.yaml" "$root/artifacts" "$root/model" "$root/examples" "$tmp/copy/"
+  cp -R "$root/rivet.yaml" "$root/no-part.json" "$root/artifacts" "$root/model" "$root/examples" "$tmp/copy/"
   cd "$tmp/copy"
 }
 
@@ -104,6 +104,22 @@ expect parts "AADL-Two_Parts-Safety is in rivet, but no part" "rivet names a par
 fresh
 edit '/PE_Build::Steps/d' model/gewerk.aadl
 expect parts "no part with steps" "no part has a step"
+
+fresh
+echo '[{"id": "REQ-021", "reason": " "}]' > no-part.json
+expect parts "REQ-021 has an exception without a reason" "an exception without a reason"
+
+fresh
+edit 's/REQ-021/REQ-005/' no-part.json
+expect parts "REQ-005 has an exception, but also a part" "an exception for a requirement that has a part"
+
+fresh
+edit 's/REQ-021/REQ-921/' no-part.json
+expect parts "REQ-921 has an exception, but rivet has no such requirement" "an exception for a requirement that doesn't exist"
+
+fresh
+echo '[]' > no-part.json
+expect parts "REQ-021 has no part and no exception" "a requirement without a part and without an exception"
 
 fresh
 SPAR=$tmp/none expect model "tool not found" "spar is missing"

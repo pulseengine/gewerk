@@ -110,8 +110,9 @@ artifacts:
     description: >
       Given only a built file, the tool shall name the part, the requirement
       that asks for it, the source and tools it came from, each step's state,
-      and what isn't known. A part without a requirement, or a requirement
-      without a part, shall be red.
+      and what isn't known. A part without a requirement shall be red. So
+      shall a requirement without a part, unless a named exception gives the
+      reason.
     fields: {priority: must, category: functional}
     links:
       - {type: constraint-satisfies, target: SC-6}
@@ -312,7 +313,7 @@ artifacts:
     status: draft
     description: >
       For each built product, gewerk shall compare the functions in the final
-      file with the requirements that the model assigns to it. Each requirement
+      file with the requirements that are assigned to its parts. Each requirement
       is shown as in, left out or unclear, and each function without a
       requirement is listed. A requirement that is left out needs a decision
       with a reason. A merged function that can't be traced is unclear, never

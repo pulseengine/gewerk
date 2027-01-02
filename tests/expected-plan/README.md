@@ -9,7 +9,7 @@
 | Value | Command | Where in the output |
 |---|---|---|
 | `root` | `spar items --format json <files>` | every implementation with category `system` |
-| `files` | none | the `.aadl` files handed to spar, `rivet.yaml`, and the files below `artifacts/` |
+| `files` | none | the `.aadl` files handed to spar, `rivet.yaml`, `no-part.json` if there is one, and the files below `artifacts/` |
 | `parts` | `spar` | each component with `PE_Build::Steps` |
 | `path`, `classifier` | `spar` | the `name`s from the root down; `package` and `type_name` |
 | `source` | `spar` | `PE_Build::Built_From` |
@@ -18,9 +18,10 @@
 | `requirements` | `rivet list --type aadl-component --format json` | `allocated-from` links of `AADL-<package>-<type>` |
 | `checks` | `rivet list --type verification --format json` | the ids with a `verifies` link to the requirement |
 | `tool` | none | null: the one place that names the tool (DD-001) has no form yet |
+| `exceptions` | none | `no-part.json`, unchanged; an empty list if there is no such file |
 | `red` | none | gewerk's own rules. `source-missing`: `test -d <source>`, seen from the project |
 
-Order: `parts` by path, `requirements` and `checks` by id, `files` by name, `red` by reason and then by what. Only `steps` keeps the order of the model.
+Order: `parts` by path, `requirements`, `checks` and `exceptions` by id, `files` by name, `red` by reason and then by what. Only `steps` keeps the order of the model.
 
 ## Left out on purpose
 
