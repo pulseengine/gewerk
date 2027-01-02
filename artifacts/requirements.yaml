@@ -110,8 +110,9 @@ artifacts:
     description: >
       Given only a built file, the tool shall name the part, the requirement
       that asks for it, the source and tools it came from, each step's state,
-      and what isn't known. A part without a requirement, or a requirement
-      without a part, shall be red.
+      and what isn't known. A part without a requirement shall be red. So
+      shall a requirement without a part, unless a named exception gives the
+      reason.
     fields: {priority: must, category: functional}
     links:
       - {type: constraint-satisfies, target: SC-6}

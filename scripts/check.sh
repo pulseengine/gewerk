@@ -2,7 +2,7 @@
 # The checks of this repository. Run from its root:
 #   scripts/check.sh requirements   rivet validate on artifacts/
 #   scripts/check.sh model          spar analyze on every system in the models
-#   scripts/check.sh parts          every part with steps has a requirement
+#   scripts/check.sh parts          every part with steps has a requirement, and back
 # An exit code alone isn't trusted: each check also counts what it looked at,
 # and nothing checked is red (SC-3). The example is a project of its own, with its
 # own requirements. Needs jq. Runs on bash 3.2.
@@ -121,15 +121,36 @@ allocated() {
   done <<<"$entries"
 }
 
+# Every requirement has a part, or stands with a reason in the project's
+# no-part.json. An entry that isn't needed any more is red too.
+exceptions() {
+  local dir=$1 all exempt='[]' problems
+  [ ! -e "$dir/no-part.json" ] || exempt=$(jq -ce 'if type == "array" then . else error("not a list") end' "$dir/no-part.json") \
+    || red "$dir/no-part.json can't be read"
+  all=$(cd "$dir" && "$RIVET" list --format json)
+  problems=$(jq -r --argjson exempt "$exempt" '
+    [.artifacts[] | select(.type == "requirement").id] as $reqs
+    | [.artifacts[] | select(.type == "aadl-component").links[] | select(.type == "allocated-from").target] as $have
+    | [$exempt[].id] as $ids
+    | ($exempt[] | select((.reason | type) != "string" or (.reason | test("\\S") | not)) | "\(.id) has an exception without a reason"),
+      ($ids[] | select(IN($have[])) | "\(.) has an exception, but also a part"),
+      ($ids - $reqs | .[] | "\(.) has an exception, but rivet has no such requirement"),
+      ($reqs - $have - $ids | .[] | "\(.) has no part and no exception")' <<<"$all")
+  [ -z "$problems" ] || red "$problems"
+  echo "$dir: $(jq 'length' <<<"$exempt") requirements without a part, with a reason"
+}
+
 parts() {
   need "$SPAR"
   need "$RIVET"
   local dir
   allocated . model/*.aadl
+  exceptions .
   for dir in examples/*/; do
     allocated "$dir" model/pe_build.aadl "$dir"*.aadl
+    exceptions "$dir"
   done
-  echo "GREEN: every part with steps has a requirement"
+  echo "GREEN: every part with steps has a requirement, every requirement a part or a reason"
 }
 
 need jq

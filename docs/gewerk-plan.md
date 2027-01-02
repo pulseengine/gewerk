@@ -25,10 +25,11 @@ One JSON file, and the same as text. For each part: source, steps in order, the 
 - A part has steps but no source, or its source doesn't exist.
 - A step, property or part type isn't declared. spar 0.51.0 accepts the step `weld` and a part of an unknown type without an error, so gewerk has to look itself until spar does.
 - No tool is named for a step, or the tool doesn't offer it (REQ-019).
-- A part has no requirement, a requirement has no part, or an id isn't known to rivet (REQ-011).
+- A part has no requirement, or an id isn't known to rivet (REQ-011).
+- A requirement has no part and no exception. Exceptions stand in `no-part.json`, each with its id and reason, and every plan shows them. One without a reason is red, and so is one for a requirement that does have a part.
 - A requirement in the trial has no planned check.
 
-gewerk's own model would be red today: `crates/gewerk` doesn't exist, no tool is named for `compile`, and REQ-021 has no part.
+gewerk's own model would be red today: `crates/gewerk` doesn't exist, and no tool is named for `compile`.
 
 ## The three runs of the [first trial](first-task.md)
 

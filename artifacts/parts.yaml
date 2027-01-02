@@ -1,8 +1,8 @@
 # Which requirements each part of the model has to fulfil. This is rivet's own
 # way to link AADL: an aadl-component with allocated-from links. The id is the
 # one rivet gives the same component when it reads the model. "Allocated" says
-# what the part has to do, not that it does it. REQ-021 has no part here: it
-# binds the other tools.
+# what the part has to do, not that it does it. What has no part stands in
+# no-part.json with its reason.
 artifacts:
   - id: AADL-Gewerk-Tool
     type: aadl-component

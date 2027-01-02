@@ -39,6 +39,7 @@
       ]
     }
   ],
+  "exceptions": [],
   "red": [
     {"reason": "no-tool", "what": "compile"},
     {"reason": "no-tool", "what": "optimize"},
