@@ -78,3 +78,6 @@ jobs:
 
       - name: spar analyze
         run: scripts/check.sh model
+
+      - name: Planted faults turn the checks red
+        run: scripts/plant.sh
